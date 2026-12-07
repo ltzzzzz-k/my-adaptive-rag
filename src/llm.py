@@ -23,6 +23,14 @@ class RouteDecision(BaseModel):
         description="用一句话简短说明为什么做这个路由选择"
     )
 
+class HallucinationCheck(BaseModel):
+    """幻觉自检的结构化输出格式"""
+    is_faithful: bool = Field(
+        description="回答中的事实、数字、规则是否都能在参考资料中找到依据？全部有依据填 True，有任何编造填 False"
+    )
+    reason: str = Field(
+        description="用一句话说明判定通过或不通过的理由"
+    )
 
 if __name__ == "__main__":
     # 1. 创建严谨型模型（temperature=0 让输出最稳定）

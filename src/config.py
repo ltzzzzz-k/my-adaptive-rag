@@ -21,6 +21,8 @@ class Settings:
     FAISS_DIR: Path = DATA_DIR / "faiss_index"
     CHUNK_SIZE: int = 120
     CHUNK_OVERLAP: int = 30
+    RERANK_THRESHOLD: float = 0.3   # Rerank 及格分数线（低于 0.3 判定没查到！）
+    MAX_RETRIES: int = 2            # 最多允许改写问题重试 2 次（防死循环熔断）
 
 
 settings = Settings()
