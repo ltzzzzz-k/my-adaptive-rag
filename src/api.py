@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from src.config import settings
 from src.ingest import ingest_file
 from src.graph import app_graph
+from src.observability import get_langfuse_callbacks
 
 app = FastAPI(title="My Adaptive RAG API", version="1.0.0")
 
@@ -51,7 +52,10 @@ async def upload_document(file: UploadFile = File(...)):
 @app.post("/chat")
 def chat(req: ChatRequest):
     """窗口 2：普通一次性问答接口（跑完整张图后一次性返回）"""
-    my_cfg = {"configurable": {"thread_id": req.thread_id}}
+    my_cfg = {
+    "configurable": {"thread_id": req.thread_id},
+    "callbacks": get_langfuse_callbacks(),
+    }
     final_state = app_graph.invoke({"question": req.question}, config=my_cfg)
 
     sources = [
@@ -70,7 +74,10 @@ def chat(req: ChatRequest):
 @app.post("/chat/stream")
 def chat_stream(req: ChatRequest):
     """窗口 3：SSE 实时流式接口（每跑完一个节点立刻推送一帧进度）"""
-    my_cfg = {"configurable": {"thread_id": req.thread_id}}
+    my_cfg = {
+    "configurable": {"thread_id": req.thread_id},
+    "callbacks": get_langfuse_callbacks(),
+    }
 
     def event_generator():
         # stream_mode="updates"：每跑完 1 个节点，立刻产出 {节点名: 本节点更新的字段}

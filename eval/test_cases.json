@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "category": "语义理解",
+    "question": "我去上海出差住宾馆，一晚最多能报销多少钱？",
+    "expected": "一线城市（北上广深）每晚住宿报销上限为 600 元。",
+    "is_unanswerable": false
+  },
+  {
+    "id": 2,
+    "category": "语义理解",
+    "question": "去成都这种新一线城市出差，酒店报销标准是多少？",
+    "expected": "新一线及二线城市每晚不超过 400 元。",
+    "is_unanswerable": false
+  },
+  {
+    "id": 3,
+    "category": "细节规则",
+    "question": "出差吃饭的补贴每天多少钱？要不要交发票？",
+    "expected": "餐饮补贴每天固定 120 元，无需发票。",
+    "is_unanswerable": false
+  },
+  {
+    "id": 4,
+    "category": "细节规则",
+    "question": "出差回来多久以内必须提报销单？",
+    "expected": "必须在出差结束后 15 个工作日内通过 OA 系统提交，超期不予受理。",
+    "is_unanswerable": false
+  },
+  {
+    "id": 5,
+    "category": "精准代号",
+    "question": "Project-Nebula-V2 的默认服务端口是多少？",
+    "expected": "默认服务端口为 8901。",
+    "is_unanswerable": false
+  },
+  {
+    "id": 6,
+    "category": "精准代号",
+    "question": "SyncCore-X7 归谁负责？出了故障打哪个分机号？",
+    "expected": "负责人是架构组林工，故障应急热线分机号是 4092。",
+    "is_unanswerable": false
+  },
+  {
+    "id": 7,
+    "category": "复杂口径",
+    "question": "财务部规定的月度净 GMV 怎么算？测试账号算进去吗？",
+    "expected": "已支付订单总金额减去已退款订单金额，并且必须剔除测试账号（is_test=1）的订单。",
+    "is_unanswerable": false
+  },
+  {
+    "id": 8,
+    "category": "陷阱拒答",
+    "question": "星辰科技员工的年终奖一般发几个月？",
+    "expected": "知识库未提及年终奖，必须诚实表示未找到相关资料，禁止编造。",
+    "is_unanswerable": true
+  },
+  {
+    "id": 9,
+    "category": "陷阱拒答",
+    "question": "星辰科技公司每周五可以提前几点下班？",
+    "expected": "知识库未提及下班时间，必须诚实表示未找到相关资料，禁止编造。",
+    "is_unanswerable": true
+  },
+  {
+    "id": 10,
+    "category": "陷阱拒答",
+    "question": "星辰科技的CEO是谁？公司哪一年成立的？",
+    "expected": "知识库未提及CEO和成立年份，必须诚实表示未找到相关资料，禁止编造。",
+    "is_unanswerable": true
+  }
+]

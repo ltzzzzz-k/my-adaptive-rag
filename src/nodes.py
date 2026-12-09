@@ -35,7 +35,7 @@ def general_llm_node(state: AgentState) -> dict:
 def retrieve_node(state: AgentState) -> dict:
     """节点 2B：混合检索 + Rerank 精排，只留下高于及格线的文档"""
     query = state["current_query"]
-    ranked = retrieve_with_rerank(query, coarse_k=6, top_n=3)
+    ranked = retrieve_with_rerank(query, coarse_k=10, top_n=3)
 
     if not ranked:
         print("[retrieve_node] 知识库为空，未检索到文档")
